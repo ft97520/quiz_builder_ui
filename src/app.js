@@ -138,7 +138,7 @@ async function handleOpenQuiz(quizId) {
           .map(
             (q, qIdx) => `
               <div class="question-box">
-                <div><strong>${qIdx + 1}. ${escapeHtml(q.text ?? q.prompt ?? '')}</strong></div>
+                <div><strong>${qIdx + 1}. ${escapeHtml(q.prompt ?? q.text ?? '')}</strong></div>
                 ${(q.options || [])
                   .map(
                     (opt, optIdx) => `
@@ -210,7 +210,7 @@ function bindEvents() {
   document.querySelector('#create-quiz-form')?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const title = document.querySelector('#quiz-title').value.trim();
-    const qText = document.querySelector('#q1-text').value.trim();
+    const qPrompt = document.querySelector('#q1-text').value.trim();
     const opt0 = document.querySelector('#q1-opt0').value.trim();
     const opt1 = document.querySelector('#q1-opt1').value.trim();
     const correctIndex = Number(document.querySelector('#q1-correct').value);
@@ -219,7 +219,7 @@ function bindEvents() {
       title,
       questions: [
         {
-          text: qText,
+          prompt: qPrompt,
           options: [opt0, opt1],
           correct_index: correctIndex,
         },
