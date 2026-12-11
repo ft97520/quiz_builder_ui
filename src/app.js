@@ -209,6 +209,7 @@ function bindEvents() {
 
   document.querySelector('#create-quiz-form')?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
     const title = document.querySelector('#quiz-title').value.trim();
     const qPrompt = document.querySelector('#q1-text').value.trim();
     const opt0 = document.querySelector('#q1-opt0').value.trim();
@@ -229,7 +230,7 @@ function bindEvents() {
     try {
       const created = await createQuiz(currentServerUrl, payload);
       setStatus('create-status', `Создана викторина: ${created.title ?? created.id}`, false);
-      event.currentTarget.reset();
+      form?.reset();
       await handleLoadQuizzes();
     } catch (err) {
       setStatus('create-status', `Ошибка создания: ${err.message}`, true);
